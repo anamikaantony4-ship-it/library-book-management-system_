@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>User Dashboard</title>
+</head>
+
+<body>
+    <body style="font-family:Arial;background:#f1f2f6;margin:0;">
+<h2 style="background:#2f3542;color:white;padding:15px;">
+📘 User Dashboard – Available Books
+</h2>
+<form method="get" style="background:#ffffff;padding:15px;margin:15px;border-radius:8px;">
+<input type="text" name="search" value="{{ search }}"
+placeholder="Search by ID, Name, Author or Category"
+style="padding:10px;width:300px;border:1px solid #ccc;">
+
+<select name="sort" style="padding:10px;">
+    <option value="">Sort By</option>
+    <option value="name" {% if sort=="name" %}selected{% endif %}>Book Name</option>
+    <option value="author" {% if sort=="author" %}selected{% endif %}>Author</option>
+    <option value="category" {% if sort=="category" %}selected{% endif %}>Category</option>
+</select>
+
+<button type="submit"
+style="padding:10px 20px;background:#2ed573;color:white;border:none;border-radius:5px;">
+Search
+</button>
+</form>
+
+
+<table border="1" width="100%" cellpadding="10">
+<tr style="background:#70a1ff;color:white;">
+<th>ID</th>
+<th>Name</th>
+<th>Author</th>
+<th>Publisher</th>
+<th>Category</th>
+<th>Status</th>
+</tr>
+
+{% for b in books %}
+<tr>
+<td>{{ b[0] }}</td>
+<td>{{ b[1] }}</td>
+<td>{{ b[2] }}</td>
+<td>{{ b[3] }}</td>
+<td>{{ b[4] }}</td>
+<td>{{ b[5] }}</td>
+</tr>
+{% else %}
+<tr>
+<td colspan="6" align="center">No available books</td>
+</tr>
+{% endfor %}
+</table>
+
+<br>
+<a href="/logout">🚪 Logout</a>
+
+</body>
+</html>

@@ -1,0 +1,18 @@
+
+<!DOCTYPE html>
+<html>
+<head><title>History</title></head>
+<body>
+<h2>📜 Book History</h2>
+<table border="1">
+<tr><th>Book</th><th>Student</th><th>Issue</th><th>Due</th><th>Return</th><th>Fine</th></tr>
+{% for h in data %}
+<tr>
+<td>{{h[1]}}</td><td>{{h[2]}}</td><td>{{h[3]}}</td>
+<td>{{h[4]}}</td><td>{{h[5]}}</td><td>{{h[6]}}</td>
+</tr>
+{% endfor %}
+</table>
+<a href="/dashboard">⬅ Back</a>
+</body>
+</html>

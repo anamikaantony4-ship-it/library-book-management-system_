@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<title>Dashboard</title>
+<style>
+body{margin:0;font-family:Arial;background:#f1f2f6}
+.sidebar{
+width:220px;height:100vh;background:#2f3542;color:white;
+position:fixed;animation:slide 1s}
+@keyframes slide{from{left:-220px}to{left:0}}
+.sidebar a{display:block;color:white;padding:15px;text-decoration:none}
+.sidebar a:hover{background:#57606f}
+.main{margin-left:220px;padding:20px}
+.card{background:white;padding:15px;margin:10px;display:inline-block;width:200px}
+</style>
+</head>
+<body>
+<div class="sidebar">
+<h3 align="center">📘 Library</h3>
+<a href="/dashboard">🏠 Dashboard</a>
+<a href="/history">📜 History</a>
+<a href="/logout">🚪 Logout</a>
+
+</div>
+
+<div class="main">
+<div class="card">📚 Total: {{total}}</div>
+<div class="card">✅ Available: {{available}}</div>
+<div class="card">📕 Issued: {{issued}}</div>
+<div class="card">💰 Fine: ₹{{fine}}</div>
+
+
+
+<h3>Add Book</h3>
+<form action="/add" method="post">
+<input name="id" placeholder="ID">
+<input name="name" placeholder="Name">
+<input name="author" placeholder="Author">
+<input name="publisher" placeholder="Publisher">
+<input name="category" placeholder="Category">
+<button>Add</button>
+</form>
+
+<h3>Issue Book</h3>
+<form action="/issue" method="post">
+<input name="id" placeholder="Book ID">
+<input name="student" placeholder="Student">
+<button>Issue</button>
+</form>
+
+<h3>Return Book</h3>
+<form action="/return" method="post">
+<input name="id" placeholder="Book ID">
+<button>Return</button>
+</form>
+
+<h3>Books</h3>
+<table border="1" cellpadding="5">
+<tr>
+<th>ID</th>
+<th>Name</th>
+<th>Status</th>
+<th>Delete</th>
+</tr>
+
+{% for b in books %}
+<tr>
+<td>{{ b[0] }}</td>
+<td>{{ b[1] }}</td>
+<td>{{ b[5] }}</td>
+<td>
+    <a href="/delete/{{ b[0] }}"style="color:red;font-weight:bold;">
+
+    Delete </a>
+
+</td>
+</tr>
+{% endfor %}
+
+</table>
+</div>
+</body>
+</html>
